@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Protector - Personal safety app for women and girls">
+    <meta name="theme-color" content="#ec4899">
+    <title>Protector - Your Safety Guardian</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { overscroll-behavior: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Lucide Icons
+        const Shield = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        );
+        
+        const Phone = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+        );
+        
+        const MapPin = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+        );
+        
+        const PhoneCall = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+        );
+        
+        const PhoneIncoming = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="16 2 16 8 22 8"></polyline>
+                <line x1="23" y1="1" x2="16" y2="8"></line>
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+        );
+        
+        const X = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        );
+        
+        const Settings = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 1v6m0 6v6"></path>
+                <path d="M17 7l4 4m-4 2l4 4m-10 0l-4 4m4-14l-4-4"></path>
+            </svg>
+        );
+        
+        const Plus = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        );
+        
+        const Trash2 = ({ size = 24, className = "", strokeWidth = 2 }) => (
+            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+        );
+
+        const WolfLogo = () => (
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 8L21 12L18 10L16 14L12 16L14 19L10 24L14 27L12 30L16 32L18 36L21 34L24 38L27 34L30 36L32 32L36 30L34 27L38 24L34 19L36 16L32 14L30 10L27 12L24 8Z" stroke="#ec4899" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <circle cx="19" cy="21" r="2" fill="#ec4899"/>
+                <circle cx="29" cy="21" r="2" fill="#ec4899"/>
+                <path d="M24 23V27" stroke="#ec4899" strokeWidth="2" strokeLinecap="round"/>
+                <path d="M18 27C18 27 20 30 24 30C28 30 30 27 30 27" stroke="#ec4899" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+        );
+
+        function Protector() {
+            const [activeMode, setActiveMode] = useState(null);
+            const [location, setLocation] = useState(null);
+            const [lastKnownLocation, setLastKnownLocation] = useState(null);
+            const [wolfPack, setWolfPack] = useState([]);
+            const [newWolf, setNewWolf] = useState({ name: '', phone: '' });
+            const [countdown, setCountdown] = useState(null);
+            const [selectedDuration, setSelectedDuration] = useState(30);
+            const [selectedCountry, setSelectedCountry] = useState('AU');
+            const [showSettings, setShowSettings] = useState(false);
+            const [showModeSelect, setShowModeSelect] = useState(false);
+
+            const countries = {
+                AU: { name: 'Australia', emergency: '000', flag: '🇦🇺' },
+                US: { name: 'United States', emergency: '911', flag: '🇺🇸' },
+                UK: { name: 'United Kingdom', emergency: '999', flag: '🇬🇧' },
+                EU: { name: 'Europe', emergency: '112', flag: '🇪🇺' },
+                CA: { name: 'Canada', emergency: '911', flag: '🇨🇦' },
+                NZ: { name: 'New Zealand', emergency: '111', flag: '🇳🇿' },
+            };
+
+            const protectionModes = [
+                { id: 'walk', name: 'Walk With Me', icon: '🚶‍♀️', gradient: 'from-pink-400 to-rose-400', description: 'Walking alone at night', emoji: '🌙' },
+                { id: 'date', name: 'Date With Me', icon: '💕', gradient: 'from-rose-400 to-pink-500', description: 'First date or meeting someone', emoji: '✨' },
+                { id: 'ride', name: 'Ride With Me', icon: '🚗', gradient: 'from-pink-500 to-fuchsia-500', description: 'Uber, taxi, rideshare', emoji: '🛣️' },
+                { id: 'meet', name: 'Meet With Me', icon: '☕', gradient: 'from-fuchsia-400 to-pink-400', description: 'Unfamiliar place or person', emoji: '🗺️' }
+            ];
+
+            const durations = [
+                { value: 15, label: '15m' },
+                { value: 30, label: '30m' },
+                { value: 45, label: '45m' },
+                { value: 60, label: '1h' },
+                { value: 120, label: '2h' },
+                { value: 180, label: '3h' }
+            ];
+
+            const currentCountry = countries[selectedCountry];
+
+            useEffect(() => {
+                if (navigator.geolocation) {
+                    const watchId = navigator.geolocation.watchPosition(
+                        (position) => {
+                            const newLocation = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude,
+                                timestamp: new Date().toISOString()
+                            };
+                            setLocation(newLocation);
+                            setLastKnownLocation(newLocation);
+                        },
+                        (error) => console.log('Location access denied'),
+                        { enableHighAccuracy: true, maximumAge: 10000 }
+                    );
+                    return () => navigator.geolocation.clearWatch(watchId);
+                }
+            }, []);
+
+            useEffect(() => {
+                if (countdown > 0) {
+                    const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+                    return () => clearTimeout(timer);
+                } else if (countdown === 0) {
+                    alert('🚨 WOLF PACK ALERTED! Time expired without check-in.');
+                }
+            }, [countdown]);
+
+            const addToWolfPack = () => {
+                if (newWolf.name && newWolf.phone) {
+                    setWolfPack([...wolfPack, { ...newWolf, id: Date.now() }]);
+                    setNewWolf({ name: '', phone: '' });
+                }
+            };
+
+            const removeFromWolfPack = (id) => {
+                setWolfPack(wolfPack.filter(w => w.id !== id));
+            };
+
+            const getLocationText = () => {
+                const loc = location || lastKnownLocation;
+                if (loc) {
+                    const status = location ? 'Current location' : 'Last known location';
+                    return `${status}: https://maps.google.com/?q=${loc.lat},${loc.lng}`;
+                }
+                return 'Location unavailable';
+            };
+
+            const sendGetRealAlert = () => {
+                const locationText = getLocationText();
+                alert(`🚨 GET REAL ALERT SENT!\n\nYour Wolf Pack (${wolfPack.length} members) has been notified:\n\n${locationText}\n\nIn a real app, SMS and push notifications would be sent immediately.`);
+            };
+
+            const startProtectionMode = (mode) => {
+                setActiveMode(mode);
+                setCountdown(selectedDuration * 60);
+                setShowModeSelect(false);
+                const modeName = protectionModes.find(m => m.id === mode).name;
+                alert(`✨ ${modeName} activated!\n\nCheck in within ${selectedDuration} minutes.`);
+            };
+
+            const checkInSafe = () => {
+                setCountdown(null);
+                setActiveMode(null);
+                alert('💕 Safe and sound! Your Wolf Pack can rest easy.');
+            };
+
+            const activeModeDef = protectionModes.find(m => m.id === activeMode);
+
+            return (
+                <div className="min-h-screen bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 p-4 pb-24">
+                    <div className="max-w-md mx-auto">
+                        {showSettings && (
+                            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <h2 className="text-2xl font-light text-gray-900">Settings</h2>
+                                        <button onClick={() => setShowSettings(false)} className="text-gray-400 hover:text-pink-500 transition">
+                                            <X size={28} strokeWidth={2} />
+                                        </button>
+                                    </div>
+                                    <div className="space-y-2">
+                                        {Object.values(countries).map(country => (
+                                            <button
+                                                key={country.emergency}
+                                                onClick={() => { setSelectedCountry(Object.keys(countries).find(k => countries[k].emergency === country.emergency)); setShowSettings(false); }}
+                                                className={`w-full flex items-center justify-between p-4 rounded-2xl transition ${
+                                                    currentCountry.emergency === country.emergency ? 'bg-pink-100 border-2 border-pink-400' : 'bg-gray-50 hover:border-pink-200 border-2 border-transparent'
+                                                }`}
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-3xl">{country.flag}</span>
+                                                    <span className="font-medium text-gray-800">{country.name}</span>
+                                                </div>
+                                                <span className="text-sm text-pink-600 font-semibold">{country.emergency}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {showModeSelect && (
+                            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+                                <div className="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+                                    <div className="flex items-center justify-between mb-6">
+                                        <h2 className="text-2xl font-light text-gray-900">Choose Mode</h2>
+                                        <button onClick={() => setShowModeSelect(false)} className="text-gray-400 hover:text-pink-500 transition">
+                                            <X size={28} strokeWidth={2} />
+                                        </button>
+                                    </div>
+                                    <div className="space-y-3 mb-6">
+                                        {protectionModes.map(mode => (
+                                            <button key={mode.id} onClick={() => startProtectionMode(mode.id)} className="w-full">
+                                                <div className={`bg-gradient-to-r ${mode.gradient} p-5 rounded-2xl text-white shadow-lg hover:shadow-xl transition-all`}>
+                                                    <div className="flex items-center gap-4">
+                                                        <div className="text-5xl">{mode.icon}</div>
+                                                        <div className="text-left flex-1">
+                                                            <p className="font-semibold text-lg">{mode.name}</p>
+                                                            <p className="text-sm opacity-90">{mode.description}</p>
+                                                        </div>
+                                                        <div className="text-2xl opacity-75">{mode.emoji}</div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <div className="border-t-2 border-pink-100 pt-6">
+                                        <label className="text-sm font-medium text-gray-600 mb-3 block">Check-in Time</label>
+                                        <div className="grid grid-cols-3 gap-2">
+                                            {durations.map(duration => (
+                                                <button
+                                                    key={duration.value}
+                                                    onClick={() => setSelectedDuration(duration.value)}
+                                                    className={`py-3 rounded-xl text-sm font-semibold transition ${
+                                                        selectedDuration === duration.value ? 'bg-pink-500 text-white shadow-lg' : 'bg-pink-50 text-pink-600 hover:bg-pink-100'
+                                                    }`}
+                                                >
+                                                    {duration.label}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="bg-white/80 backdrop-blur-lg rounded-3xl p-6 mb-4 shadow-lg border border-pink-100">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <WolfLogo />
+                                    <div>
+                                        <h1 className="text-3xl font-light text-gray-900 tracking-wide">Protector</h1>
+                                        <p className="text-sm text-pink-500 font-medium">Your Safety Guardian</p>
+                                    </div>
+                                </div>
+                                <button onClick={() => setShowSettings(true)} className="p-3 rounded-2xl bg-pink-50 hover:bg-pink-100 transition">
+                                    <Settings size={22} className="text-pink-600" strokeWidth={2} />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="bg-white/80 backdrop-blur-lg rounded-3xl p-4 mb-4 shadow-lg border border-pink-100">
+                            <div className="flex items-center gap-3">
+                                <span className="text-3xl">{currentCountry.flag}</span>
+                                <div>
+                                    <p className="text-sm font-semibold text-gray-900">{currentCountry.name}</p>
+                                    <p className="text-xs text-pink-600 font-medium">Emergency: {currentCountry.emergency}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {activeMode && activeModeDef && (
+                            <div className={`bg-gradient-to-r ${activeModeDef.gradient} rounded-3xl p-6 mb-4 shadow-2xl text-white`}>
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-4xl">{activeModeDef.icon}</span>
+                                        <div>
+                                            <p className="font-semibold text-lg">{activeModeDef.name}</p>
+                                            <p className="text-sm opacity-90">Active Protection</p>
+                                        </div>
+                                    </div>
+                                    <span className="text-3xl">{activeModeDef.emoji}</span>
+                                </div>
+                                {countdown > 0 && (
+                                    <div className="mb-4 pb-4 border-b-2 border-white/30">
+                                        <p className="text-sm opacity-90 mb-2">Check in within:</p>
+                                        <p className="text-5xl font-light tracking-wider">{Math.floor(countdown / 60)}:{(countdown % 60).toString().padStart(2, '0')}</p>
+                                    </div>
+                                )}
+                                <button onClick={checkInSafe} className="w-full bg-white text-pink-600 py-4 rounded-2xl font-semibold hover:shadow-xl transition text-lg">
+                                    ✓ I'm Safe
+                                </button>
+                            </div>
+                        )}
+
+                        <button
+                            onClick={sendGetRealAlert}
+                            disabled={wolfPack.length === 0}
+                            className="w-full bg-gradient-to-r from-red-500 to-pink-600 rounded-3xl p-8 mb-4 shadow-2xl hover:shadow-pink-500/50 transition-all disabled:from-gray-300 disabled:to-gray-400"
+                        >
+                            <div className="flex flex-col items-center gap-3 text-white">
+                                <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center">
+                                    <Shield size={44} strokeWidth={2.5} />
+                                </div>
+                                <p className="text-4xl font-bold tracking-wide">GET REAL</p>
+                                <p className="text-sm opacity-90 font-medium">Alert Your Wolf Pack Now</p>
+                            </div>
+                        </button>
+
+                        <button onClick={() => alert(`Calling ${currentCountry.emergency}`)} className="w-full bg-gradient-to-r from-pink-500 to-rose-500 rounded-3xl p-6 mb-4 shadow-xl">
+                            <div className="flex items-center justify-center gap-4 text-white">
+                                <PhoneCall size={36} strokeWidth={2.5} />
+                                <div className="text-left">
+                                    <p className="text-3xl font-bold">{currentCountry.emergency}</p>
+                                    <p className="text-sm opacity-90 font-medium">Emergency Services</p>
+                                </div>
+                            </div>
+                        </button>
+
+                        <button onClick={() => setShowModeSelect(true)} className="w-full bg-white/80 backdrop-blur-lg rounded-3xl p-6 mb-4 shadow-lg border border-pink-100">
+                            <div className="flex items-center justify-center gap-3 text-pink-600">
+                                <Shield size={28} strokeWidth={2.5} />
+                                <span className="text-xl font-semibold">Start Protection Mode</span>
+                            </div>
+                        </button>
+
+                        <div className="bg-white/80 backdrop-blur-lg rounded-3xl p-6 mb-4 shadow-lg border border-pink-100">
+                            <div className="flex items-center gap-2 mb-4">
+                                <span className="text-2xl">🐺</span>
+                                <h2 className="text-xl font-semibold text-gray-900">Your Wolf Pack</h2>
+                            </div>
+                            <div className="mb-4 space-y-3">
+                                <input
+                                    type="text"
+                                    placeholder="Name"
+                                    value={newWolf.name}
+                                    onChange={(e) => setNewWolf({ ...newWolf, name: e.target.value })}
+                                    className="w-full p-4 bg-pink-50 border-2 border-pink-200 rounded-2xl focus:border-pink-400 focus:outline-none"
+                                />
+                                <input
+                                    type="tel"
+                                    placeholder="Phone Number"
+                                    value={newWolf.phone}
+                                    onChange={(e) => setNewWolf({ ...newWolf, phone: e.target.value })}
+                                    className="w-full p-4 bg-pink-50 border-2 border-pink-200 rounded-2xl focus:border-pink-400 focus:outline-none"
+                                />
+                                <button onClick={addToWolfPack} className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-2">
+                                    <Plus size={20} strokeWidth={3} />
+                                    Add to Wolf Pack
+                                </button>
+                            </div>
+                            {wolfPack.length > 0 ? (
+                                <div className="space-y-2">
+                                    {wolfPack.map(wolf => (
+                                        <div key={wolf.id} className="flex items-center justify-between p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl border border-pink-200">
+                                            <div className="flex items-center gap-3">
+                                                <span className="text-2xl">🐺</span>
+                                                <div>
+                                                    <p className="font-semibold text-gray-900">{wolf.name}</p>
+                                                    <p className="text-sm text-gray-600">{wolf.phone}</p>
+                                                </div>
+                                            </div>
+                                            <button onClick={() => removeFromWolfPack(wolf.id)} className="p-2 hover:bg-red-100 rounded-xl">
+                                                <Trash2 size={18} className="text-red-500" strokeWidth={2.5} />
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="text-center p-6 bg-pink-50 rounded-2xl">
+                                    <span className="text-4xl mb-2 block">🐺</span>
+                                    <p className="text-sm text-gray-600">Add trusted contacts to build your Wolf Pack</p>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="text-center mt-6 pb-4">
+                            <p className="text-sm text-pink-400 font-medium">Protector • Never Walk Alone 🐺</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<Protector />, document.getElementById('root'));
+    </script>
+</body>
+</html>
